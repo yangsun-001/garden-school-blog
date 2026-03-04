@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blossoming Minds: Balancing AI and Nature in Our First Year</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Lora', Georgia, serif; color: #2c3e2d; background-color: #faf9f6; line-height: 1.8; }
+        .hero { position: relative; width: 100%; height: 85vh; min-height: 500px; overflow: hidden; }
+        .hero img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.7); }
+        .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 2rem; background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.5) 100%); }
+        .hero-overlay h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 3.2rem; font-weight: 700; color: #ffffff; max-width: 800px; line-height: 1.3; text-shadow: 2px 2px 8px rgba(0,0,0,0.4); margin-bottom: 1rem; }
+        .hero-overlay .subtitle { font-family: 'Inter', sans-serif; font-size: 1.1rem; font-weight: 300; color: rgba(255,255,255,0.9); max-width: 600px; letter-spacing: 0.5px; }
+        .hero-overlay .blog-meta { margin-top: 1.5rem; font-family: 'Inter', sans-serif; font-size: 0.85rem; color: rgba(255,255,255,0.75); letter-spacing: 1px; text-transform: uppercase; }
+        .content-wrapper { max-width: 860px; margin: 0 auto; padding: 0 2rem; }
+        .intro { padding: 4rem 0 3rem; border-bottom: 1px solid #e0ddd5; }
+        .intro p { font-size: 1.15rem; color: #4a5a4b; line-height: 2; text-align: justify; }
+        .intro .lead { font-size: 1.3rem; color: #2c3e2d; font-weight: 500; margin-bottom: 1.5rem; line-height: 1.9; }
+        .section { padding: 3.5rem 0; border-bottom: 1px solid #e0ddd5; }
+        .section:last-child { border-bottom: none; }
+        .section-label { font-family: 'Inter', sans-serif; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 3px; color: #7a9a7c; margin-bottom: 0.5rem; }
+        .section h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 2rem; font-weight: 600; color: #2c3e2d; margin-bottom: 1.8rem; line-height: 1.3; }
+        .section p { font-size: 1.05rem; color: #3d4f3e; line-height: 2; margin-bottom: 1.5rem; text-align: justify; }
+        .blog-image { margin: 2rem -3rem; border-radius: 8px; overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,0.1); }
+        .blog-image img { width: 100%; height: auto; display: block; transition: transform 0.5s ease; }
+        .blog-image:hover img { transform: scale(1.02); }
+        .blog-image figcaption { font-family: 'Inter', sans-serif; font-size: 0.8rem; color: #8a8a7a; text-align: center; padding: 0.8rem 1rem; background: #f5f4f0; font-style: italic; }
+        .image-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin: 2rem -1rem; }
+        .image-gallery .gallery-item { border-radius: 8px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .image-gallery .gallery-item img { width: 100%; height: 240px; object-fit: cover; display: block; transition: transform 0.5s ease; }
+        .image-gallery .gallery-item:hover img { transform: scale(1.05); }
+        .image-gallery .gallery-item figcaption { font-family: 'Inter', sans-serif; font-size: 0.75rem; color: #8a8a7a; text-align: center; padding: 0.6rem 0.5rem; background: #f5f4f0; font-style: italic; }
+        .highlight-box { background: linear-gradient(135deg, #f0f5e8 0%, #e8f0e0 100%); border-left: 4px solid #7a9a7c; padding: 1.8rem 2rem; margin: 2rem 0; border-radius: 0 8px 8px 0; }
+        .highlight-box p { font-style: italic; color: #3d5a3e; font-size: 1.1rem; line-height: 1.9; margin-bottom: 0; }
+        .diary-style { background: #fffef8; border: 1px solid #e8e4d8; border-radius: 8px; padding: 2.2rem 2.5rem; margin: 1.5rem 0; position: relative; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
+        .diary-style::before { content: '\201C'; font-family: 'Playfair Display', Georgia, serif; font-size: 5rem; color: #d4cfb8; position: absolute; top: -10px; left: 15px; line-height: 1; }
+        .diary-style p { font-size: 1.05rem; color: #4a5040; line-height: 2; text-align: left; }
+        .conclusion { padding: 3.5rem 0 4rem; text-align: center; }
+        .conclusion h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 2rem; color: #2c3e2d; margin-bottom: 1.5rem; }
+        .conclusion p { font-size: 1.1rem; color: #4a5a4b; line-height: 2; max-width: 700px; margin: 0 auto; text-align: center; }
+        .divider { text-align: center; padding: 1rem 0; color: #c5c0b0; font-size: 1.5rem; letter-spacing: 8px; }
+        .footer { background: #2c3e2d; color: rgba(255,255,255,0.7); text-align: center; padding: 2.5rem 2rem; font-family: 'Inter', sans-serif; font-size: 0.85rem; }
+        .footer strong { color: #ffffff; font-weight: 500; }
+        @media (max-width: 768px) { .hero-overlay h1 { font-size: 2rem; } .blog-image { margin: 1.5rem -1rem; } .image-gallery { grid-template-columns: 1fr; margin: 1.5rem 0; } .image-gallery .gallery-item img { height: 200px; } .content-wrapper { padding: 0 1.2rem; } .diary-style { padding: 1.5rem 1.5rem; } }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <img src="images/scene_aerial_campus.jpg" alt="Aerial view of Garden Primary School campus">
+        <div class="hero-overlay">
+            <div class="blog-meta">The Future of Education &middot; Garden Primary School Blog</div>
+            <h1>Blossoming Minds: Balancing AI and Nature in Our First Year</h1>
+            <p class="subtitle">Four voices from our community reflect on a year of innovation, growth, and the search for balance.</p>
+        </div>
+    </header>
+    <div class="content-wrapper">
+        <div class="intro">
+            <p class="lead">Welcome to the blog of our Garden Primary School, an innovative educational project nestled in a Tier 3 city in China.</p>
+            <p>One year ago, we embarked on a mission to redefine the learning experience by blending personalised, AI-assisted instruction with the grounding, sensory world of nature. As we close our first academic year, we invited four key members of our community&mdash;our Headteacher, a teacher, a parent, and a student&mdash;to share their honest reflections on the achievements, progress, and challenges of this journey.</p>
+        </div>
+        <figure class="blog-image">
+            <img src="images/scene_school_entrance.jpg" alt="The welcoming entrance of Garden Primary School">
+            <figcaption>The welcoming entrance of Garden Primary School &mdash; where every morning begins with nature</figcaption>
+        </figure>
+        <div class="section">
+            <p class="section-label">Perspective One</p>
+            <h2>The Headteacher's View</h2>
+            <p>As Headteacher of our new Garden Primary School, I have led a model that blends AI technology with outdoor, environment-based learning. AI tools have improved student achievement by enabling personalised instruction, real-time feedback, and more precise progress tracking, particularly in mathematics and reading. Engagement during lessons has increased, and data-driven insights have strengthened targeted support.</p>
+            <figure class="blog-image">
+                <img src="images/scene_morning_assembly.jpg" alt="Morning assembly at Garden Primary School">
+                <figcaption>Morning assembly on the school lawn &mdash; building community spirit each day</figcaption>
+            </figure>
+            <p>However, challenges emerged, including over-reliance on screen time, managing transitions, and ensuring strong behavioural routines. We addressed this by prioritising structured outdoor learning and device-free periods. Overall, balancing innovation with hands-on, collaborative experiences has enhanced academic progress while supporting students' social and behavioural development.</p>
+        </div>
+        <div class="divider">&bull; &bull; &bull;</div>
+        <div class="section">
+            <p class="section-label">Perspective Two</p>
+            <h2>The Teacher's Experience</h2>
+            <p>Stepping into this role has been a profound shift from traditional teaching. My primary function has transformed from a lecturer to a facilitator of experiences. The AI assistant, Kai, is an invaluable partner; it handles the personalised drills for foundational skills, like the maths games our students love, and instantly flags which children are struggling. This frees me up to focus on what truly matters: fostering critical thinking and social-emotional growth.</p>
+            <div class="image-gallery">
+                <figure class="gallery-item">
+                    <img src="images/scene_science_experiment.jpg" alt="Students conducting science experiments with AI tools">
+                    <figcaption>Bridging AI and hands-on science discovery</figcaption>
+                </figure>
+                <figure class="gallery-item">
+                    <img src="images/scene_art_nature.jpg" alt="Outdoor art class in the school garden">
+                    <figcaption>Outdoor art class &mdash; painting from life in the garden</figcaption>
+                </figure>
+            </div>
+            <p>I now have the time to design richer, project-based lessons in the garden and guide the messy, creative debates that an AI cannot replicate. However, the greatest challenge is ensuring technology serves the lesson, not the other way around. It requires constant effort to create a seamless flow between a digital simulation and a hands-on outdoor activity.</p>
+            <div class="highlight-box">
+                <p>&ldquo;While the AI provides the data, it is my professional judgment that interprets it, ensuring each child's progress is not just a data point, but a part of their holistic development.&rdquo;</p>
+            </div>
+        </div>
+        <div class="divider">&bull; &bull; &bull;</div>
+        <div class="section">
+            <p class="section-label">Perspective Three</p>
+            <h2>A Parent's Perspective</h2>
+            <p>As a parent of a primary school child, choosing to enrol my child in this new garden school felt both exciting and uncertain. After one academic year, I have noticed clear improvements in my child's interest in learning and classroom engagement. AI-supported learning tools helped reinforce basic skills such as reading and mathematics by providing personalised feedback.</p>
+            <figure class="blog-image">
+                <img src="images/scene_parent_teacher.jpg" alt="Parent-teacher meeting with AI progress reports">
+                <figcaption>A parent-teacher meeting &mdash; reviewing AI-generated learning progress together</figcaption>
+            </figure>
+            <p>At the same time, garden-based and outdoor activities allowed my child to explore the environment, which positively influenced behaviour and emotional regulation. However, I still have concerns about young children developing reliance on technology and the need to carefully manage screen time. Adjusting to this creative and non-traditional learning approach was challenging at first, but overall, the school has supported my child's academic progress and personal growth.</p>
+        </div>
+        <div class="divider">&bull; &bull; &bull;</div>
+        <div class="section">
+            <p class="section-label">Perspective Four</p>
+            <h2>A Student's Diary</h2>
+            <div class="diary-style">
+                <p>Being a student at this school is pretty cool. One minute, we're out in the garden getting our hands dirty, looking for bugs and learning how plants grow. The next, our AI helper, 'Kai', shows us a cool 3D video of a flower blooming on our tablets. My math scores are way better because Kai gives me fun games that help me practice. Plus, running around outside means I don't wiggle in my chair so much during class.</p>
+                <p>But, it's not always perfect. Sometimes, when the teacher asks a hard question, I just want to ask Kai for the answer instead of thinking hard myself. My mum says my brain will get lazy! And Kai is super smart, but it's not as fun as talking with my friends to figure things out together. It's nice when we have our "no-tablet time" and just play and build things in the garden.</p>
+            </div>
+            <div class="image-gallery">
+                <figure class="gallery-item">
+                    <img src="images/scene_device_free_play.jpg" alt="Children enjoying device-free outdoor play">
+                    <figcaption>&ldquo;No-tablet time&rdquo; &mdash; building, playing, and exploring freely</figcaption>
+                </figure>
+                <figure class="gallery-item">
+                    <img src="images/scene_harvest_cooking.jpg" alt="Students harvesting vegetables from the school garden">
+                    <figcaption>Harvest day &mdash; from our garden to our table</figcaption>
+                </figure>
+            </div>
+        </div>
+        <div class="divider">&bull; &bull; &bull;</div>
+        <div class="section">
+            <p class="section-label">School Life</p>
+            <h2>A Glimpse into Our Daily Life</h2>
+            <div class="image-gallery">
+                <figure class="gallery-item">
+                    <img src="images/scene_school_library.jpg" alt="The school library blending books and technology">
+                    <figcaption>Our library &mdash; where books meet AI-powered learning</figcaption>
+                </figure>
+                <figure class="gallery-item">
+                    <img src="images/scene_group_project.jpg" alt="Students working on collaborative group projects">
+                    <figcaption>Collaborative projects &mdash; blending digital tools with hands-on creativity</figcaption>
+                </figure>
+            </div>
+        </div>
+        <div class="divider">&bull; &bull; &bull;</div>
+        <div class="conclusion">
+            <p class="section-label">Looking Ahead</p>
+            <h2>Our Journey Continues</h2>
+            <p>One year in, our garden school experiment reveals a promising, albeit complex, vision for the future of education. The synergy between AI and nature has demonstrably enhanced academic performance and student well-being. Yet, the reflections from our community underscore a shared, critical challenge: fostering a healthy, mindful relationship with technology. This journey is not about finding a perfect, static balance, but about a continuous, collaborative process of learning and adapting. Together, we are cultivating not just a garden, but a new ecosystem for growth.</p>
+        </div>
+    </div>
+    <footer class="footer">
+        <p><strong>Garden Primary School Blog</strong> &middot; The Future of Education</p>
+        <p style="margin-top: 0.5rem; font-size: 0.78rem; opacity: 0.6;">A group project exploring AI-integrated garden-based learning in a Tier 3 city in China</p>
+    </footer>
+</body>
+</html>
